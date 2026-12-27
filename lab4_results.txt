@@ -1,0 +1,519 @@
+
+===== ИНФОРМАЦИЯ О СИСТЕМЕ =====
+Sun Dec 27 07:25:09 AM EST 2026
+kali
+root
+Linux kali 6.19.14+kali-amd64 #1 SMP PREEMPT_DYNAMIC Kali 6.19.14-1+kali1 (2026-05-05) x86_64 GNU/Linux
+/home/kali/Downloads
+--- ls -la / ---
+total 976640
+drwxr-xr-x  18 root root       4096 Jun 16  2026 .
+drwxr-xr-x  18 root root       4096 Jun 16  2026 ..
+lrwxrwxrwx   1 root root          7 Jun 16  2026 bin -> usr/bin
+drwxr-xr-x   3 root root       4096 Jun 16  2026 boot
+drwxr-xr-x  18 root root       3240 Dec 27 07:23 dev
+drwxr-xr-x 184 root root      12288 Dec 27 07:23 etc
+drwxr-xr-x   3 root root       4096 Jun 16  2026 home
+lrwxrwxrwx   1 root root         34 Jun 16  2026 initrd.img -> boot/initrd.img-6.19.14+kali-amd64
+lrwxrwxrwx   1 root root         34 Jun 16  2026 initrd.img.old -> boot/initrd.img-6.19.14+kali-amd64
+lrwxrwxrwx   1 root root          7 Jun 16  2026 lib -> usr/lib
+lrwxrwxrwx   1 root root          9 Jun 16  2026 lib32 -> usr/lib32
+lrwxrwxrwx   1 root root          9 Jun 16  2026 lib64 -> usr/lib64
+drwx------   2 root root      16384 Jun 16  2026 lost+found
+drwxr-xr-x   2 root root       4096 Jun 16  2026 media
+drwxr-xr-x   2 root root       4096 Jun 16  2026 mnt
+drwxr-xr-x   3 root root       4096 Jun 16  2026 opt
+dr-xr-xr-x 257 root root          0 Dec 27 07:22 proc
+drwx------   5 root root       4096 Dec 27 07:25 root
+drwxr-xr-x  41 root root        960 Dec 27 07:23 run
+lrwxrwxrwx   1 root root          8 Jun 16  2026 sbin -> usr/sbin
+drwxr-xr-x   3 root root       4096 Jun 16  2026 srv
+-rw-------   1 root root 1000000000 Jun 16  2026 swap
+dr-xr-xr-x  13 root root          0 Dec 27 07:22 sys
+drwxrwxrwt  12 root root        320 Dec 27 07:25 tmp
+drwxr-xr-x  15 root root       4096 Jun 16  2026 usr
+drwxr-xr-x  12 root root       4096 Oct 17 05:55 var
+lrwxrwxrwx   1 root root         31 Jun 16  2026 vmlinuz -> boot/vmlinuz-6.19.14+kali-amd64
+lrwxrwxrwx   1 root root         31 Jun 16  2026 vmlinuz.old -> boot/vmlinuz-6.19.14+kali-amd64
+--- lsblk -f ---
+NAME   FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+sda                                                                           
+└─sda1 ext4   1.0   root  d8f71766-9813-406b-90f2-fd6cd673b79e   58.5G    20% /
+sr0                                                                           
+--- df -hT ---
+Filesystem     Type      Size  Used Avail Use% Mounted on
+udev           devtmpfs  1.9G     0  1.9G   0% /dev
+tmpfs          tmpfs     392M  988K  391M   1% /run
+/dev/sda1      ext4       79G   16G   59G  22% /
+tmpfs          tmpfs     2.0G  4.0K  2.0G   1% /dev/shm
+none           tmpfs     1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs          tmpfs     2.0G   24K  2.0G   1% /tmp
+none           tmpfs     1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs          tmpfs     392M  108K  392M   1% /run/user/1000
+
+===== СОЗДАНИЕ ГРУППЫ И ПОЛЬЗОВАТЕЛЕЙ =====
+Создан пользователь alice.
+Создан пользователь bob.
+Создан пользователь eva.
+
+===== СОСТАВ ГРУПП И SUDO =====
+uid=1001(alice) gid=1002(alice) groups=1002(alice),27(sudo),1001(developers)
+alice : alice sudo developers
+uid=1002(bob) gid=1003(bob) groups=1003(bob),1001(developers)
+bob : bob developers
+uid=1003(eva) gid=1004(eva) groups=1004(eva)
+eva : eva
+--- sudo -l -U alice ---
+Matching Defaults entries for alice on kali:
+    secure_path=/usr/sbin\:/usr/bin\:/sbin\:/bin
+
+Runas and Command-specific defaults for alice:
+    Defaults!/usr/sbin/visudo env_keep+="SUDO_EDITOR EDITOR VISUAL"
+
+User alice may run the following commands on kali:
+    (ALL : ALL) ALL
+--- sudo -l -U bob ---
+User bob is not allowed to run sudo on kali.
+--- sudo -l -U eva ---
+User eva is not allowed to run sudo on kali.
+
+===== СОЗДАНИЕ СТРУКТУРЫ И ПРАВ =====
+drwxr-xr-x 6 alice developers 4096 Dec 27 07:25 /opt/project
+drwxrwx--- 2 alice developers 4096 Dec 27 07:25 /opt/project/logs
+drwxr-xr-x 2 alice developers 4096 Dec 27 07:25 /opt/project/public
+drwxrwxr-x 2 alice developers 4096 Dec 27 07:25 /opt/project/src
+drwxrwxrwt 2 root  root       4096 Dec 27 07:25 /opt/project/tmp
+
+===== ПОДГОТОВКА INFO.TXT И ЭКСПЕРИМЕНТА СО ССЫЛКАМИ =====
+--- ls -li до удаления original.txt ---
+1835748 -rw-r--r-- 2 alice alice 137 Dec 27 07:25 hard.txt
+1835748 -rw-r--r-- 2 alice alice 137 Dec 27 07:25 original.txt
+1835749 lrwxrwxrwx 1 alice alice  12 Dec 27 07:25 soft.txt -> original.txt
+--- stat original/hard/soft ---
+  File: original.txt
+  Size: 137       	Blocks: 8          IO Block: 4096   regular file
+Device: 8,1	Inode: 1835748     Links: 2
+Access: (0644/-rw-r--r--)  Uid: ( 1001/   alice)   Gid: ( 1002/   alice)
+Access: 2026-12-27 07:25:12.703816238 -0500
+Modify: 2026-12-27 07:25:12.707818238 -0500
+Change: 2026-12-27 07:25:12.707818238 -0500
+ Birth: 2026-12-27 07:25:12.703816238 -0500
+  File: hard.txt
+  Size: 137       	Blocks: 8          IO Block: 4096   regular file
+Device: 8,1	Inode: 1835748     Links: 2
+Access: (0644/-rw-r--r--)  Uid: ( 1001/   alice)   Gid: ( 1002/   alice)
+Access: 2026-12-27 07:25:12.703816238 -0500
+Modify: 2026-12-27 07:25:12.707818238 -0500
+Change: 2026-12-27 07:25:12.707818238 -0500
+ Birth: 2026-12-27 07:25:12.703816238 -0500
+  File: soft.txt -> original.txt
+  Size: 12        	Blocks: 0          IO Block: 4096   symbolic link
+Device: 8,1	Inode: 1835749     Links: 1
+Access: (0777/lrwxrwxrwx)  Uid: ( 1001/   alice)   Gid: ( 1002/   alice)
+Access: 2026-12-27 07:25:12.713179461 -0500
+Modify: 2026-12-27 07:25:12.707818238 -0500
+Change: 2026-12-27 07:25:12.707818238 -0500
+ Birth: 2026-12-27 07:25:12.707818238 -0500
+--- Содержимое трёх имён ---
+Первая строка исходного файла
+Дополнительная строка через жёсткую ссылку
+Первая строка исходного файла
+Дополнительная строка через жёсткую ссылку
+Первая строка исходного файла
+Дополнительная строка через жёсткую ссылку
+--- После удаления original.txt ---
+1835748 -rw-r--r-- 1 alice alice 137 Dec 27 07:25 hard.txt
+1835749 lrwxrwxrwx 1 alice alice  12 Dec 27 07:25 soft.txt -> original.txt
+--- Чтение hard.txt (должно работать) ---
+Первая строка исходного файла
+Дополнительная строка через жёсткую ссылку
+--- Чтение soft.txt (ожидается ошибка) ---
+cat: soft.txt: No such file or directory
+--- Число жёстких ссылок hard.txt ---
+hard.txt: inode=1835748 links=1 type=regular file
+soft.txt: inode=1835749 links=1 type=symbolic link
+
+===== НАСТРОЙКА ЗАВЕРШЕНА =====
+Пароли не устанавливались. При необходимости задайте их отдельно: sudo passwd alice (и аналогично bob/eva).
+Новый сеанс пользователей обязателен после изменения групп.
+
+===== ПРОВЕРКА ДОСТУПА К КАТАЛОГАМ =====
+--- user=alice dir=src ---
+whoami=alice
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=bob dir=src ---
+whoami=bob
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=eva dir=src ---
+whoami=eva
+Просмотр: разрешено
+Проход: разрешено
+Создание: запрещено
+--- user=alice dir=logs ---
+whoami=alice
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=bob dir=logs ---
+whoami=bob
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=eva dir=logs ---
+whoami=eva
+Просмотр: запрещено
+Проход: запрещено
+Создание: запрещено
+--- user=alice dir=public ---
+whoami=alice
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=bob dir=public ---
+whoami=bob
+Просмотр: разрешено
+Проход: разрешено
+Создание: запрещено
+--- user=eva dir=public ---
+whoami=eva
+Просмотр: разрешено
+Проход: разрешено
+Создание: запрещено
+--- user=alice dir=tmp ---
+whoami=alice
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=bob dir=tmp ---
+whoami=bob
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=eva dir=tmp ---
+whoami=eva
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+
+===== ПРОВЕРКА INFO.TXT =====
+Пользователь: bob
+Чтение info.txt:
+Учебный файл public/info.txt
+Попытка изменения info.txt:
+bash: line 6: /opt/project/public/info.txt: Permission denied
+ОЖИДАЕМЫЙ ОТКАЗ:
+cat: /tmp/lab4_bob_err: No such file or directory
+
+===== ПРОВЕРКА ДОСТУПА К КАТАЛОГАМ =====
+--- user=alice dir=src ---
+whoami=alice
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=bob dir=src ---
+whoami=bob
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=eva dir=src ---
+whoami=eva
+Просмотр: разрешено
+Проход: разрешено
+Создание: запрещено
+--- user=alice dir=logs ---
+whoami=alice
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=bob dir=logs ---
+whoami=bob
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=eva dir=logs ---
+whoami=eva
+Просмотр: запрещено
+Проход: запрещено
+Создание: запрещено
+--- user=alice dir=public ---
+whoami=alice
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=bob dir=public ---
+whoami=bob
+Просмотр: разрешено
+Проход: разрешено
+Создание: запрещено
+--- user=eva dir=public ---
+whoami=eva
+Просмотр: разрешено
+Проход: разрешено
+Создание: запрещено
+--- user=alice dir=tmp ---
+whoami=alice
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=bob dir=tmp ---
+whoami=bob
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=eva dir=tmp ---
+whoami=eva
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+
+===== ПРОВЕРКА INFO.TXT =====
+Пользователь: bob
+Чтение info.txt:
+Учебный файл public/info.txt
+Попытка изменения info.txt от имени bob:
+bash: line 1: /opt/project/public/info.txt: Permission denied
+ОЖИДАЕМЫЙ ОТКАЗ: изменение запрещено (Permission denied)
+
+===== STICKY BIT: СОЗДАНИЕ ФАЙЛОВ =====
+drwxrwxrwt  2 root root 4096 Dec 27 07:27 /opt/project/tmp
+drwxrwxrwt 12 root root  320 Dec 27 07:27 /tmp
+total 12
+-rw-r--r-- 1 alice alice  0 Dec 27 07:27 alice_access_test.txt
+-rw-r--r-- 1 alice alice 40 Dec 27 07:27 alice.txt
+-rw-r--r-- 1 bob   bob    0 Dec 27 07:27 bob_access_test.txt
+-rw-r--r-- 1 bob   bob   38 Dec 27 07:27 bob.txt
+-rw-r--r-- 1 eva   eva    0 Dec 27 07:27 eva_access_test.txt
+-rw-r--r-- 1 eva   eva   38 Dec 27 07:27 eva.txt
+
+===== STICKY BIT: ПОПЫТКИ УДАЛИТЬ И ПЕРЕИМЕНОВАТЬ ЧУЖИЕ ФАЙЛЫ =====
+--- alice пытается удалить bob.txt ---
+НЕОЖИДАННО: удаление разрешено
+--- alice пытается переименовать bob.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: переименование запрещено
+--- alice пытается удалить eva.txt ---
+НЕОЖИДАННО: удаление разрешено
+--- alice пытается переименовать eva.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: переименование запрещено
+--- bob пытается удалить alice.txt ---
+НЕОЖИДАННО: удаление разрешено
+--- bob пытается переименовать alice.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: переименование запрещено
+--- bob пытается удалить eva.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: удаление запрещено
+--- bob пытается переименовать eva.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: переименование запрещено
+--- eva пытается удалить alice.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: удаление запрещено
+--- eva пытается переименовать alice.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: переименование запрещено
+--- eva пытается удалить bob.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: удаление запрещено
+--- eva пытается переименовать bob.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: переименование запрещено
+
+===== STICKY BIT: УДАЛЕНИЕ СОБСТВЕННЫХ ФАЙЛОВ =====
+alice удалил собственный файл: разрешено
+bob удалил собственный файл: разрешено
+eva удалил собственный файл: разрешено
+
+===== ТИП ФАЙЛА, МЕТАДАННЫЕ И РАЗМЕР =====
+--- cat ---
+Это обычный текстовый файл для проверки команды file.
+--- file до переименования ---
+example.txt: Unicode text, UTF-8 text
+--- file после переименования ---
+example.jpg: Unicode text, UTF-8 text
+--- stat ---
+  File: example.jpg
+  Size: 95        	Blocks: 8          IO Block: 4096   regular file
+Device: 8,1	Inode: 1835758     Links: 1
+Access: (0644/-rw-r--r--)  Uid: ( 1001/   alice)   Gid: ( 1002/   alice)
+Access: 2026-12-27 07:29:31.669232388 -0500
+Modify: 2026-12-27 07:29:31.630684567 -0500
+Change: 2026-12-27 07:29:31.665230389 -0500
+ Birth: 2026-12-27 07:29:31.629212389 -0500
+
+===== ИТОГОВЫЕ СВЕДЕНИЯ =====
+drwxr-xr-x 6 alice developers 4096 Dec 27 07:25 /opt/project
+drwxrwx--- 2 alice developers 4096 Dec 27 07:25 /opt/project/logs
+drwxr-xr-x 2 alice developers 4096 Dec 27 07:29 /opt/project/public
+drwxrwxr-x 2 alice developers 4096 Dec 27 07:25 /opt/project/src
+drwxrwxrwt 2 root  root       4096 Dec 27 07:29 /opt/project/tmp
+Matching Defaults entries for alice on kali:
+    secure_path=/usr/sbin\:/usr/bin\:/sbin\:/bin
+
+Runas and Command-specific defaults for alice:
+    Defaults!/usr/sbin/visudo env_keep+="SUDO_EDITOR EDITOR VISUAL"
+
+User alice may run the following commands on kali:
+    (ALL : ALL) ALL
+32K	/opt/project
+Filesystem     Type      Size  Used Avail Use% Mounted on
+udev           devtmpfs  1.9G     0  1.9G   0% /dev
+tmpfs          tmpfs     392M  988K  391M   1% /run
+/dev/sda1      ext4       79G   16G   59G  22% /
+tmpfs          tmpfs     2.0G  4.0K  2.0G   1% /dev/shm
+none           tmpfs     1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs          tmpfs     2.0G  212K  2.0G   1% /tmp
+none           tmpfs     1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs          tmpfs     392M  108K  392M   1% /run/user/1000
+Результаты сохранены в /root/lab4_evidence/lab4_results.txt
+
+===== ПРОВЕРКА ДОСТУПА К КАТАЛОГАМ =====
+--- user=alice dir=src ---
+whoami=alice
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=bob dir=src ---
+whoami=bob
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=eva dir=src ---
+whoami=eva
+Просмотр: разрешено
+Проход: разрешено
+Создание: запрещено
+--- user=alice dir=logs ---
+whoami=alice
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=bob dir=logs ---
+whoami=bob
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=eva dir=logs ---
+whoami=eva
+Просмотр: запрещено
+Проход: запрещено
+Создание: запрещено
+--- user=alice dir=public ---
+whoami=alice
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=bob dir=public ---
+whoami=bob
+Просмотр: разрешено
+Проход: разрешено
+Создание: запрещено
+--- user=eva dir=public ---
+whoami=eva
+Просмотр: разрешено
+Проход: разрешено
+Создание: запрещено
+--- user=alice dir=tmp ---
+whoami=alice
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=bob dir=tmp ---
+whoami=bob
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+--- user=eva dir=tmp ---
+whoami=eva
+Просмотр: разрешено
+Проход: разрешено
+Создание: разрешено
+
+===== ПРОВЕРКА INFO.TXT =====
+Пользователь: bob
+Чтение info.txt:
+Учебный файл public/info.txt
+Попытка изменения info.txt от имени bob:
+bash: line 1: /opt/project/public/info.txt: Permission denied
+ОЖИДАЕМЫЙ ОТКАЗ: изменение запрещено (Permission denied)
+
+===== STICKY BIT: СОЗДАНИЕ ФАЙЛОВ =====
+drwxrwxrwt  2 root root 4096 Dec 27 07:30 /opt/project/tmp
+drwxrwxrwt 12 root root  320 Dec 27 07:27 /tmp
+total 12
+-rw-r--r-- 1 alice alice  0 Dec 27 07:30 alice_access_test.txt
+-rw-r--r-- 1 alice alice 40 Dec 27 07:30 alice.txt
+-rw-r--r-- 1 bob   bob    0 Dec 27 07:30 bob_access_test.txt
+-rw-r--r-- 1 bob   bob   38 Dec 27 07:30 bob.txt
+-rw-r--r-- 1 eva   eva    0 Dec 27 07:30 eva_access_test.txt
+-rw-r--r-- 1 eva   eva   38 Dec 27 07:30 eva.txt
+
+===== STICKY BIT: ПОПЫТКИ УДАЛИТЬ И ПЕРЕИМЕНОВАТЬ ЧУЖИЕ ФАЙЛЫ =====
+--- alice пытается удалить bob.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: удаление запрещено
+--- alice пытается переименовать bob.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: переименование запрещено
+--- alice пытается удалить eva.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: удаление запрещено
+--- alice пытается переименовать eva.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: переименование запрещено
+--- bob пытается удалить alice.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: удаление запрещено
+--- bob пытается переименовать alice.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: переименование запрещено
+--- bob пытается удалить eva.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: удаление запрещено
+--- bob пытается переименовать eva.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: переименование запрещено
+--- eva пытается удалить alice.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: удаление запрещено
+--- eva пытается переименовать alice.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: переименование запрещено
+--- eva пытается удалить bob.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: удаление запрещено
+--- eva пытается переименовать bob.txt ---
+ОЖИДАЕМЫЙ ОТКАЗ: переименование запрещено
+
+===== STICKY BIT: УДАЛЕНИЕ СОБСТВЕННЫХ ФАЙЛОВ =====
+alice удалил собственный файл: разрешено
+bob удалил собственный файл: разрешено
+eva удалил собственный файл: разрешено
+
+===== ТИП ФАЙЛА, МЕТАДАННЫЕ И РАЗМЕР =====
+--- cat ---
+Это обычный текстовый файл для проверки команды file.
+--- file до переименования ---
+example.txt: Unicode text, UTF-8 text
+--- file после переименования ---
+example.jpg: Unicode text, UTF-8 text
+--- stat ---
+  File: example.jpg
+  Size: 95        	Blocks: 8          IO Block: 4096   regular file
+Device: 8,1	Inode: 1835759     Links: 1
+Access: (0644/-rw-r--r--)  Uid: ( 1001/   alice)   Gid: ( 1002/   alice)
+Access: 2026-12-27 07:30:11.889332093 -0500
+Modify: 2026-12-27 07:30:11.874018721 -0500
+Change: 2026-12-27 07:30:11.885330093 -0500
+ Birth: 2026-12-27 07:30:11.869322093 -0500
+
+===== ИТОГОВЫЕ СВЕДЕНИЯ =====
+drwxr-xr-x 6 alice developers 4096 Dec 27 07:25 /opt/project
+drwxrwx--- 2 alice developers 4096 Dec 27 07:25 /opt/project/logs
+drwxr-xr-x 2 alice developers 4096 Dec 27 07:30 /opt/project/public
+drwxrwxr-x 2 alice developers 4096 Dec 27 07:25 /opt/project/src
+drwxrwxrwt 2 root  root       4096 Dec 27 07:30 /opt/project/tmp
+Matching Defaults entries for alice on kali:
+    secure_path=/usr/sbin\:/usr/bin\:/sbin\:/bin
+
+Runas and Command-specific defaults for alice:
+    Defaults!/usr/sbin/visudo env_keep+="SUDO_EDITOR EDITOR VISUAL"
+
+User alice may run the following commands on kali:
+    (ALL : ALL) ALL
+32K	/opt/project
+Filesystem     Type      Size  Used Avail Use% Mounted on
+udev           devtmpfs  1.9G     0  1.9G   0% /dev
+tmpfs          tmpfs     392M  984K  391M   1% /run
+/dev/sda1      ext4       79G   16G   59G  22% /
+tmpfs          tmpfs     2.0G  4.0K  2.0G   1% /dev/shm
+none           tmpfs     1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs          tmpfs     2.0G   80K  2.0G   1% /tmp
+none           tmpfs     1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs          tmpfs     392M  108K  392M   1% /run/user/1000
+Результаты сохранены в /root/lab4_evidence/lab4_results.txt
